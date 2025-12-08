@@ -1,7 +1,8 @@
 # Competitive-programming
 DSA, CP
 
-<img  src="https://static-fastly.hackerearth.com/static/hackerearth/images/marketing/algorithm_blog/algo-og.jpg" width="100%">
+<img  src="https://miro.medium.com/v2/resize:fit:1100/format:webp/1*k1MksgsDn1Sxshka57emKw.jpeg" width="100%">
+<img  src="https://miro.medium.com/v2/resize:fit:1100/format:webp/1*XCqaZ6cqr1r0ruERBy3FBg.png" width="100%">
 
 1. [Introduction to Git](https://www.youtube.com/watch?v=apGV9Kg7ics)
 2. Introduction to Programming
@@ -10,7 +11,7 @@ DSA, CP
 - Flow of the program
 - Time & Space Complexity
 
-3. [Basics of Java](https://www.javatpoint.com/java-tutorial)
+3. [Basics of C++](https://www.geeksforgeeks.org/cpp/c-plus-plus/)
 - Array
     - Introduction
     - Memory management
