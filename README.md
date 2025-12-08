@@ -61,7 +61,7 @@ DSA, CP
 - Functions
     - Introduction
     - Solving the above math problems in code
-    - Scoping in Java
+    - Scoping in C++
     - Shadowing
     - Variable Length Arguments
         
@@ -103,7 +103,7 @@ DSA, CP
 - Object Oriented Programming
     - Introduction
     - Classes & its instances
-    - this keyword in Java
+    - this keyword in C++
     - Properties
     - Inheritance
     - Abstraction
