@@ -12,12 +12,15 @@
 
 class Solution {
 private:
+    map<pair<int, int>, vector<TreeNode*>> mem; 
     vector<TreeNode*> solve(int start, int end){
         if(start > end) return {nullptr};
         if(start == end){
-            TreeNode* root = new TreeNode(start);
-            return {root};
+            TreeNode* root = new TreeNode{start};
+            return mem[{start, end}] = {root};
         }
+        if(mem.contains({start, end})) return mem[{start, end}];
+
         vector<TreeNode*> res;
         for(int i=start; i<=end; i++){
             vector<TreeNode*> left_bsts = solve(start, i-1);
@@ -25,15 +28,13 @@ private:
 
             for(TreeNode* leftRoot : left_bsts){
                 for(TreeNode* rightRoot : right_bsts){
-                    TreeNode* root = new TreeNode(i);
-                    root->left = leftRoot;
-                    root->right = rightRoot;
+                    TreeNode* root = new TreeNode{i, leftRoot, rightRoot};
 
                     res.push_back(root);
                 }
             }
         }
-        return res;
+        return mem[{start, end}] = res;
     }
 public:
     vector<TreeNode*> generateTrees(int n) {
