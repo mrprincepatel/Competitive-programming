@@ -17,7 +17,7 @@ private:
             return true;
         }
         bool res = A(root->left, node, find, anc) || A(root->right, node, find, anc);
-        if(find) anc.push_back(root);
+        if(res) anc.push_back(root);
         return res;
     }
 public:
