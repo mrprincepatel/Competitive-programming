@@ -9,14 +9,13 @@
  */
 class Solution {
 private:
-    bool A(TreeNode* root, TreeNode* node, bool& find, vector<TreeNode*>& anc){
+    bool A(TreeNode* root, TreeNode* node, vector<TreeNode*>& anc){
         if(root == nullptr) return false;
         if(root->val == node->val){
-            find = true;
             anc.push_back(root);
             return true;
         }
-        bool res = A(root->left, node, find, anc) || A(root->right, node, find, anc);
+        bool res = A(root->left, node, anc) || A(root->right, node, anc);
         if(res) anc.push_back(root);
         return res;
     }
@@ -25,10 +24,8 @@ public:
         vector<TreeNode*> ancP;
         vector<TreeNode*> ancQ;
 
-        bool find = false;
-        A(root, p, find, ancP);
-        find = false;
-        A(root, q, find, ancQ);
+        A(root, p, ancP);
+        A(root, q, ancQ);
 
         reverse(ancP.begin(), ancP.end());
         reverse(ancQ.begin(), ancQ.end());
