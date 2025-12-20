@@ -24,7 +24,6 @@ public:
         map<int, vector<int>> temp;
         helper(root, 0, 0);
         for (auto& [key, col] : mp) {
-            cout<<'{'<<key.first<<','<<key.second<<'}'<<':';
             sort(col.begin(), col.end());
             for(int n : col){
                 temp[key.second].push_back(n);
