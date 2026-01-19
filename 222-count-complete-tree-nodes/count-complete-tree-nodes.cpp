@@ -17,7 +17,7 @@ private:
             height++;
             node=node->left;
         }
-        return height;
+        return height-1;
     }
 
     int rightHeight(TreeNode* node){
@@ -26,7 +26,7 @@ private:
             height++;
             node=node->right;
         }
-        return height;
+        return height-1;
     }
 
 public:
@@ -39,7 +39,7 @@ public:
         // formula to find no. of
         // nodes in Complete BT is
         // pow(2, ht+1)-1
-        if(lh == rh) return ((1<<(lh)) - 1);
+        if(lh == rh) return ((1<<(lh+1)) - 1);
         
         return 1+countNodes(root->left)+countNodes(root->right);
     }
