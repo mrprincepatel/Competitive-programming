@@ -19,6 +19,7 @@ private:
             return;
         }
 
+        // find index of preoder node in inorder
         for(int k=st; k<=end; k++){
             if(inorder[k] == preorder[i]){
                 root = new TreeNode(preorder[i]);
@@ -35,6 +36,8 @@ public:
     TreeNode* buildTree(vector<int>& preorder, vector<int>& inorder) {
         TreeNode* root = nullptr;
         int i = 0;
+        
+        // TC = O(N^2) , SC = O(1)
         tree(preorder, inorder, 0, preorder.size()-1, i, root);
         return root;
     }
