@@ -38,7 +38,7 @@ public:
         for(int k=0; k<=n; k++){
             mp[inorder[k]] = k;
         }
-        // TC = O(N^2) , SC = O(1)
+        // TC = O(N) , SC = O(1)
         tree(postorder, inorder, 0, n, i, root);
         return root;
     }
