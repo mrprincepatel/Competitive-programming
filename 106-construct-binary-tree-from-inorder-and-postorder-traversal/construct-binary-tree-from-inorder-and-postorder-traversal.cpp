@@ -11,6 +11,8 @@
  */
 class Solution {
 private:
+    unordered_map<int, int> mp; // <val:index> from inorder
+
     void tree(vector<int>& postorder, vector<int>& inorder, int st, int end, int& i, TreeNode*& root){
         if(i < 0) return;
         
@@ -20,25 +22,24 @@ private:
         }
 
         // find index of preoder node in inorder
-        for(int k=st; k<=end; k++){
-            if(inorder[k] == postorder[i]){
-                root = new TreeNode(postorder[i]);
-                i--;
-                tree(postorder, inorder, k+1, end, i, root->right);
-                tree(postorder, inorder, st, k-1, i, root->left);
-                return;
-            }
-        }
-
+        int k = mp[postorder[i]];
+        root = new TreeNode(postorder[i]);
+        i--;
+        tree(postorder, inorder, k+1, end, i, root->right);
+        tree(postorder, inorder, st, k-1, i, root->left);
         return;
     }
 public:
     TreeNode* buildTree(vector<int>& inorder, vector<int>& postorder) {
+        int n = postorder.size()-1;
         TreeNode* root = nullptr;
-        int i = postorder.size()-1;
+        int i = n;
         
+        for(int k=0; k<=n; k++){
+            mp[inorder[k]] = k;
+        }
         // TC = O(N^2) , SC = O(1)
-        tree(postorder, inorder, 0, postorder.size()-1, i, root);
+        tree(postorder, inorder, 0, n, i, root);
         return root;
     }
 };
