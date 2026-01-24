@@ -15,7 +15,7 @@ public:
         vector<int> ans;
         TreeNode* curr = root;
 
-        // Morris traversal
+        // Morris inorder traversal
         while(curr != nullptr){
             if(curr->left == nullptr){
                 ans.push_back(curr->val);
