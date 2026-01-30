@@ -17,6 +17,7 @@ public:
             TreeNode* temp = root;
             if(root->left){
                 TreeNode* t = root->left;
+                // find inorder predecessor
                 while(t->right){
                     t = t->right;
                 }
