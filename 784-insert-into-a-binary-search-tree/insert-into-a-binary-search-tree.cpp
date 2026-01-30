@@ -11,16 +11,16 @@
  */
 class Solution {
 private:
-    void helper(TreeNode*& root, int val){
-        if(!root){
-            root = new TreeNode(val);
-            return;
-        }
-        if(root->val > val){
-            return helper(root->left, val);
-        }
-        else return helper(root->right, val);
-    }
+    // void helper(TreeNode*& root, int val){
+    //     if(!root){
+    //         root = new TreeNode(val);
+    //         return;
+    //     }
+    //     if(root->val > val){
+    //         return helper(root->left, val);
+    //     }
+    //     else return helper(root->right, val);
+    // }
 public:
     TreeNode* insertIntoBST(TreeNode* root, int val) {
         // loop version
@@ -44,7 +44,17 @@ public:
         // return root;
 
         //recursive version
-        helper(root, val);
+        // helper(root, val);
+        // return root;
+
+        if(root == nullptr) {
+            return new TreeNode(val);
+        }
+        if (val > root->val){
+            root->right = insertIntoBST(root->right, val);
+        } else if (val < root->val){
+            root->left = insertIntoBST(root->left, val);
+        }
         return root;
     }
 };
