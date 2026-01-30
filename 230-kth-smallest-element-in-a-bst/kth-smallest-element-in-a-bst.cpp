@@ -21,6 +21,6 @@ private:
 public:
     int kthSmallest(TreeNode* root, int k) {
         inorder(root);
-        return nodes[k-1];
+        return (nodes.size() >= k) ? nodes[k-1] : -1;
     }
 };
