@@ -23,25 +23,28 @@ private:
     }
 public:
     TreeNode* insertIntoBST(TreeNode* root, int val) {
-        TreeNode* temp = root;
-        while(1){
-            if(!temp) return new TreeNode(val);
-            if(temp->val > val){
-                if(temp->left == nullptr){
-                    temp->left = new TreeNode(val);
-                    break;
-                }
-                temp = temp->left;
-            }else{
-                if(temp->right == nullptr){
-                    temp->right = new TreeNode(val);
-                    break;
-                }
-                temp = temp->right;
-            }
-        }
-        return root;
-        // helper(root, val);
+        // loop version
+        // TreeNode* temp = root;
+        // while(1){
+        //     if(!temp) return new TreeNode(val);
+        //     if(temp->val > val){
+        //         if(temp->left == nullptr){
+        //             temp->left = new TreeNode(val);
+        //             break;
+        //         }
+        //         temp = temp->left;
+        //     }else{
+        //         if(temp->right == nullptr){
+        //             temp->right = new TreeNode(val);
+        //             break;
+        //         }
+        //         temp = temp->right;
+        //     }
+        // }
         // return root;
+
+        //recursive version
+        helper(root, val);
+        return root;
     }
 };
