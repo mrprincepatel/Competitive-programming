@@ -26,14 +26,6 @@ public:
         }
 
         for(int i=0; i<numCourses; i++){
-            cout<<i<<": ";
-            for(auto it : adj[i]){
-                cout<<it<<" ";
-            }
-        cout<<"\n";
-        }
-
-        for(int i=0; i<numCourses; i++){
             if(!vis[i]){
                 if(!dfs(i, adj, vis)) return false;
             }
