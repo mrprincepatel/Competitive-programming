@@ -23,7 +23,6 @@ public:
         // adjacency list
         for(int i=0; i<sz; i++){
             adj[prerequisites[i][0]].push_back(prerequisites[i][1]);
-            // adj[prerequisites[i][1]].push_back(prerequisites[i][0]);
         }
 
         for(int i=0; i<numCourses; i++){
