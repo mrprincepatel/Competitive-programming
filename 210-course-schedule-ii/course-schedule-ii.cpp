@@ -1,6 +1,7 @@
 class Solution {
 private:
     bool dfs(int node, vector<int> adj[], vector<int>& vis, stack<int>& st){
+        // 1 means path visited, current path we are visiting
         vis[node] = 1;
 
         for(auto& nbr : adj[node]){
@@ -11,6 +12,7 @@ private:
             }
         }
         st.push(node);
+        // 2 means node visited, no need to visit it again.
         vis[node] = 2;
         return true;
     }
